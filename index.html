@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buddy AI - Advanced Personal Voice Assistant. Local device automation, voice biometrics, and customizable AI identity.">
+    <meta name="theme-color" content="#0d1527">
+    <link rel="manifest" href="manifest.json">
+    <title>Buddy AI - Personal Voice Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg-glow"></div>
+    
+    <div class="app-container">
+        <!-- HEADER STATUS BAR -->
+        <header class="app-header">
+            <div class="brand">
+                <i class="fa-solid fa-microchip-ai logo-icon"></i>
+                <h1>BUDDY<span>AI</span></h1>
+            </div>
+            
+            <div class="status-bar">
+                <div class="status-item" id="battery-status" title="Battery Status">
+                    <i class="fa-solid fa-battery-three-quarters"></i> <span>--%</span>
+                </div>
+                <div class="status-item" id="security-status" title="Voice Lock Status">
+                    <i class="fa-solid fa-lock-open unlocked"></i> <span>Unlocked</span>
+                </div>
+                <div class="status-item" id="online-status" title="Connection Mode">
+                    <span class="pulse-indicator"></span> <span>Online</span>
+                </div>
+                <button class="settings-toggle-btn" id="open-settings-btn" title="Settings">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-layout">
+            <!-- LEFT PANEL: CHAT LOGS & HUD -->
+            <section class="voice-center">
+                <!-- VOICE ASSISTANT RING & VISUALIZER -->
+                <div class="hud-container">
+                    <div class="orb-outer" id="assistant-orb">
+                        <div class="orb-inner"></div>
+                        <canvas id="visualizer-canvas" class="visualizer-canvas"></canvas>
+                        <button class="mic-btn" id="mic-trigger" title="Tap to speak">
+                            <i class="fa-solid fa-microphone" id="mic-icon"></i>
+                        </button>
+                    </div>
+                    <div class="speech-status-container">
+                        <div class="status-label" id="speech-status-text">Tap the microphone to begin</div>
+                        <div class="sub-status" id="voice-auth-note">Voice Lock is inactive</div>
+                    </div>
+                </div>
+
+                <!-- DIALOGUE SCREEN -->
+                <div class="dialogue-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-regular fa-comment-dots"></i> Conversation Logs</h2>
+                        <button class="clear-btn" id="clear-chat-btn"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                    </div>
+                    <div class="chat-history" id="chat-history-container">
+                        <!-- Dialogue bubbles will appear here -->
+                        <div class="chat-bubble bot-msg">
+                            <div class="bubble-content">
+                                Hello! I'm Buddy, your custom AI assistant. Try saying "Open notepad" or click the microphone to talk!
+                            </div>
+                            <span class="bubble-time">System Ready</span>
+                        </div>
+                    </div>
+                    <div class="manual-input-bar">
+                        <input type="text" id="manual-text-input" placeholder="Type a command or ask a question...">
+                        <button id="send-text-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: WIDGETS DASHBOARD -->
+            <section class="dashboard-sidebar">
+                <!-- AI SUGGESTIONS (CONTINUOUS LEARNING) -->
+                <div class="widget learning-widget" id="learning-widget">
+                    <div class="widget-header">
+                        <h3><i class="fa-solid fa-brain"></i> Continuous Learning Tip</h3>
+                    </div>
+                    <div class="learning-tip-content" id="learning-tip-text">
+                        Tip: Open Notepad or Calculator to help your assistant learn your daily routine.
+                    </div>
+                </div>
+
+                <!-- ALARMS & REMINDERS WIDGET -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3><i class="fa-regular fa-clock"></i> Alarms & Reminders</h3>
+                        <button class="widget-add-btn" id="add-alarm-btn" title="Add Alarm"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="widget-list" id="alarms-list">
+                        <!-- Alarm rows -->
+                    </div>
+                </div>
+
+                <!-- CALENDAR WIDGET -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3><i class="fa-regular fa-calendar-days"></i> Calendar Schedule</h3>
+                        <button class="widget-add-btn" id="add-event-btn" title="Add Event"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="widget-list" id="calendar-list">
+                        <!-- Calendar events -->
+                    </div>
+                </div>
+
+                <!-- CONTACTS WIDGET -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3><i class="fa-regular fa-address-book"></i> Contacts Directory</h3>
+                        <button class="widget-add-btn" id="add-contact-btn" title="Add Contact"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="widget-list" id="contacts-list">
+                        <!-- Contacts list -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SETTINGS DRAWER (SLIDE-OUT) -->
+    <div class="settings-drawer" id="settings-drawer">
+        <div class="drawer-header">
+            <h2><i class="fa-solid fa-gear"></i> Assistant Settings</h2>
+            <button class="close-drawer-btn" id="close-settings-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="drawer-content">
+            <!-- SECTION 1: IDENTITY -->
+            <div class="settings-section">
+                <h3><i class="fa-solid fa-id-card"></i> Assistant Identity</h3>
+                <div class="form-group">
+                    <label for="set-assistant-name">Assistant Name</label>
+                    <input type="text" id="set-assistant-name" value="Buddy">
+                </div>
+                <div class="form-group">
+                    <label for="set-personality">Personality Style</label>
+                    <select id="set-personality">
+                        <option value="Friendly">Friendly & Enthusiastic</option>
+                        <option value="Professional">Professional & Direct</option>
+                        <option value="Sarcastic">Sarcastic & Witty</option>
+                        <option value="Robotic">Robotic & Technical</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 2: SPEECH SETTINGS -->
+            <div class="settings-section">
+                <h3><i class="fa-solid fa-volume-high"></i> Voice & Language</h3>
+                <div class="form-group">
+                    <label for="set-voice">Speech Synthesis Voice</label>
+                    <select id="set-voice">
+                        <!-- Dynamically populated in JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group row">
+                    <div>
+                        <label for="set-pitch">Pitch (0.5 - 2)</label>
+                        <input type="range" id="set-pitch" min="0.5" max="2" step="0.1" value="1.0">
+                    </div>
+                    <div>
+                        <label for="set-rate">Speed (0.5 - 2)</label>
+                        <input type="range" id="set-rate" min="0.5" max="2" step="0.1" value="1.0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: VOICE PRINT LOCK (BIOMETRIC SECURITY) -->
+            <div class="settings-section">
+                <h3><i class="fa-solid fa-fingerprint"></i> Biometric Voice Lock</h3>
+                <div class="voice-enroll-wizard">
+                    <p class="wizard-desc">Enroll your voice to restrict device actions (like running command line, locking PC, setting alarms) to only your voice signature.</p>
+                    
+                    <div class="enroll-hud">
+                        <canvas id="enroll-audio-canvas" class="enroll-audio-canvas"></canvas>
+                        <button class="enroll-record-btn" id="enroll-record-btn">
+                            <i class="fa-solid fa-microphone"></i> Hold to Record Passphrase
+                        </button>
+                        <div class="enroll-passphrase">Say clearly: <strong>"My voice is my password"</strong></div>
+                    </div>
+                    <div class="enroll-status" id="enroll-status-text">Voice print unregistered.</div>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="voice-lock-enabled" disabled>
+                    <label for="voice-lock-enabled">Enable Voice Lock Security</label>
+                </div>
+            </div>
+
+            <!-- SECTION 4: AI BRAIN -->
+            <div class="settings-section">
+                <h3><i class="fa-solid fa-brain"></i> Advanced AI Engine</h3>
+                <div class="form-group">
+                    <label for="set-gemini-key">Gemini API Key (Optional)</label>
+                    <input type="password" id="set-gemini-key" placeholder="AIzaSy...">
+                    <small class="form-help">Enter a Gemini API key to enable smart conversational intelligence. When blank, the assistant runs in offline rules-based mode.</small>
+                </div>
+            </div>
+            
+            <button class="save-settings-btn" id="save-settings-btn"><i class="fa-solid fa-floppy-disk"></i> Save Configuration</button>
+        </div>
+    </div>
+
+    <!-- MODALS FOR ADDING DATA -->
+    <!-- Add Alarm Modal -->
+    <div class="modal" id="alarm-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Alarm / Reminder</h2>
+                <button class="close-modal-btn" id="close-alarm-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="alarm-title">Title</label>
+                    <input type="text" id="alarm-title" placeholder="e.g. Drink Water, Stand Up">
+                </div>
+                <div class="form-group">
+                    <label for="alarm-time">Time</label>
+                    <input type="time" id="alarm-time" value="08:00">
+                </div>
+                <div class="form-group">
+                    <label for="alarm-type">Type</label>
+                    <select id="alarm-type">
+                        <option value="alarm">Alarm (Alert Ringtone)</option>
+                        <option value="reminder">Reminder (HUD Notice)</option>
+                    </select>
+                </div>
+                <button class="modal-submit-btn" id="submit-alarm-btn">Create Schedule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Calendar Event</h2>
+                <button class="close-modal-btn" id="close-event-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="event-title">Event Title</label>
+                    <input type="text" id="event-title" placeholder="e.g. Sync meeting, Lunch">
+                </div>
+                <div class="form-group row">
+                    <div>
+                        <label for="event-date">Date</label>
+                        <input type="date" id="event-date">
+                    </div>
+                    <div>
+                        <label for="event-time">Time</label>
+                        <input type="time" id="event-time" value="12:00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-desc">Description</label>
+                    <input type="text" id="event-desc" placeholder="Details about this event">
+                </div>
+                <button class="modal-submit-btn" id="submit-event-btn">Add to Calendar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Contact</h2>
+                <button class="close-modal-btn" id="close-contact-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="contact-name">Full Name</label>
+                    <input type="text" id="contact-name" placeholder="e.g. Alice Cooper">
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Phone Number</label>
+                    <input type="tel" id="contact-phone" placeholder="e.g. +1-555-9080">
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input type="email" id="contact-email" placeholder="e.g. alice@example.com">
+                </div>
+                <button class="modal-submit-btn" id="submit-contact-btn">Save Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="biometrics.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

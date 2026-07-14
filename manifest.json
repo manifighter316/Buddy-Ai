@@ -1,0 +1,24 @@
+{
+  "name": "Buddy AI - Standalone Personal Voice Assistant",
+  "short_name": "Buddy AI",
+  "description": "A standalone voice assistant with Siri-like biometric voice lock and custom personalities.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b19",
+  "theme_color": "#0d1527",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/neon-glow/192/000000/microphone.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://img.icons8.com/neon-glow/512/000000/microphone.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
