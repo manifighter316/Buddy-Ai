@@ -1,4 +1,4 @@
-const CACHE_NAME = 'buddy-ai-v1';
+const CACHE_NAME = 'buddy-ai-v2';
 const ASSETS = [
   './index.html',
   './style.css',

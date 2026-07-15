@@ -947,13 +947,32 @@ function renderChatBubbleHistory() {
 // --- EVENT LISTENERS ---
 function setupEventListeners() {
     // Microphone click trigger
-    micTrigger.addEventListener('click', () => {
+    micTrigger.addEventListener('click', async () => {
         if (isListening) return;
+        
+        // Unlock Web Speech Synthesis on iOS/Safari
+        try {
+            const silentUtterance = new SpeechSynthesisUtterance("");
+            window.speechSynthesis.speak(silentUtterance);
+        } catch (e) {}
+        
+        // Unlock Web Audio Context
+        await initAudioContext();
+        if (audioContext && audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+        
         startActiveListening();
     });
     
     // Text inputs
     sendTextBtn.addEventListener('click', () => {
+        // Unlock Web Speech Synthesis on iOS/Safari
+        try {
+            const silentUtterance = new SpeechSynthesisUtterance("");
+            window.speechSynthesis.speak(silentUtterance);
+        } catch (e) {}
+        
         const txt = manualTextInput.value.trim();
         if (txt) {
             manualTextInput.value = '';
